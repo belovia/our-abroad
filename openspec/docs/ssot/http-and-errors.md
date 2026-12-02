@@ -2,7 +2,7 @@
 id: http-and-errors
 title: HTTP и ошибки
 status: as-is
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 ---
 
 # HTTP и ошибки
@@ -68,6 +68,7 @@ last_updated: 2026-11-18
 | GET | `/api/questions/{id}` | да |
 | GET | `/api/questions/{id}/answers` | да |
 | POST | `/api/questions/{questionId}/answers` | нет |
+| PATCH | `/api/answers/{answerId}/accept` | нет |
 | POST | `/api/votes` | нет |
 | POST | `/api/comments` | нет |
 | POST | `/api/comments/{id}/like` | нет |
@@ -88,3 +89,4 @@ last_updated: 2026-11-18
 | 2026-11-04 | Добавлены `PATCH /api/users/{userId}/block` и `/activate` (роль `ADMIN`); перечень ролевых проверок расширен. |
 | 2026-11-06 | Добавлены `POST /api/specialist-reviews` (закрыт) и `GET /api/specialist-reviews` (открыт). |
 | 2026-11-18 | Добавлен `DELETE /api/specialist-profiles/{profileId}` (закрыт); `400` при `success: false` как у удаления услуги. |
+| 2026-12-02 | Добавлен `PATCH /api/answers/{answerId}/accept` (закрыт). |
