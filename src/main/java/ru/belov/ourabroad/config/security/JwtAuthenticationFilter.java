@@ -19,6 +19,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * Фильтр запроса: читает Bearer-токен, проверяет его и кладёт принципал в контекст безопасности.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

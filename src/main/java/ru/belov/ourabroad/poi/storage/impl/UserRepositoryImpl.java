@@ -23,6 +23,9 @@ import static ru.belov.ourabroad.poi.storage.sql.UserSql.UPDATE_LAST_LOGIN;
 import static ru.belov.ourabroad.poi.storage.sql.UserSql.UPDATE_STATUS;
 import static ru.belov.ourabroad.poi.storage.sql.UserSql.UPSERT;
 
+/**
+ * Реализация {@link UserRepository}.
+ */
 @Repository
 @RequiredArgsConstructor
 @Slf4j

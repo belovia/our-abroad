@@ -13,6 +13,7 @@ import ru.belov.ourabroad.web.validators.UserValidator;
 
 import java.util.Set;
 
+/** Реализация {@link UpdateMyProfileUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

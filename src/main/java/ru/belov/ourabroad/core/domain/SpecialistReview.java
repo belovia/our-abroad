@@ -5,6 +5,10 @@ import lombok.Getter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Отзыв клиента о специалисте по записи.
+ * См. openspec/docs/ssot/specialists.md.
+ */
 @Getter
 @Builder
 public class SpecialistReview {

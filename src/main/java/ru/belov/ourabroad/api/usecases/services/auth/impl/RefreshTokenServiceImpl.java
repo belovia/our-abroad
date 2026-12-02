@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.Optional;
 
+/** Реализация {@link RefreshTokenService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

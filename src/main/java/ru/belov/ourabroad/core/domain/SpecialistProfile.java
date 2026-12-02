@@ -6,6 +6,10 @@ import lombok.Setter;
 
 import java.util.Set;
 
+/**
+ * Профиль специалиста: описание, признак активности, рейтинг, число отзывов и услуги.
+ * См. openspec/docs/ssot/specialists.md.
+ */
 @Getter
 @Setter
 @Builder
@@ -20,14 +24,17 @@ public class SpecialistProfile {
     private int reviewsCount;
     private Set<SpecialistService> services;
 
+    /** Включает профиль. */
     public void activate() {
         this.active = true;
     }
 
+    /** Выключает профиль. */
     public void deactivate() {
         this.active = false;
     }
 
+    /** Записывает пересчитанные рейтинг и число отзывов. */
     public void applyReviewStats(double rating, int reviewsCount) {
         this.rating = rating;
         this.reviewsCount = reviewsCount;

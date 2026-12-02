@@ -20,6 +20,10 @@ import ru.belov.ourabroad.web.dto.qa.CreateAnswerBody;
 import ru.belov.ourabroad.web.dto.qa.CreateQuestionBody;
 import ru.belov.ourabroad.web.dto.qa.VoteBody;
 
+/**
+ * REST-контроллер вопросов, ответов и голосов; делегирует в use case.
+ * Маршруты и доступ — в openspec/docs/ssot/http-and-errors.md; предметная часть — openspec/docs/ssot/qa.md.
+ */
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -33,6 +37,7 @@ public class QaController {
     private final GetQuestionByIdUseCase getQuestionByIdUseCase;
     private final GetAnswersByQuestionUseCase getAnswersByQuestionUseCase;
 
+    /** Создаёт вопрос. */
     @PostMapping("/questions")
     public ResponseEntity<CreateQuestionUseCase.Response> createQuestion(
             @RequestBody CreateQuestionBody body
@@ -46,6 +51,7 @@ public class QaController {
         return ResponseEntity.ok(createQuestionUseCase.execute(request));
     }
 
+    /** Возвращает список вопросов. */
     @GetMapping("/questions")
     public ResponseEntity<GetQuestionsUseCase.Response> getQuestions(
             @RequestParam(required = false) Integer page,
@@ -57,18 +63,21 @@ public class QaController {
         return ResponseEntity.ok(getQuestionsUseCase.execute(new GetQuestionsUseCase.Request(page, size, sort, tag)));
     }
 
+    /** Возвращает вопрос по идентификатору. */
     @GetMapping("/questions/{id}")
     public ResponseEntity<GetQuestionByIdUseCase.Response> getQuestionById(@PathVariable("id") String questionId) {
         log.info("[questionId: {}] GET /questions/{id}", questionId);
         return ResponseEntity.ok(getQuestionByIdUseCase.execute(new GetQuestionByIdUseCase.Request(questionId)));
     }
 
+    /** Возвращает ответы на вопрос. */
     @GetMapping("/questions/{id}/answers")
     public ResponseEntity<GetAnswersByQuestionUseCase.Response> getAnswers(@PathVariable("id") String questionId) {
         log.info("[questionId: {}] GET /questions/{id}/answers", questionId);
         return ResponseEntity.ok(getAnswersByQuestionUseCase.execute(new GetAnswersByQuestionUseCase.Request(questionId)));
     }
 
+    /** Создаёт ответ на вопрос. */
     @PostMapping("/questions/{questionId}/answers")
     public ResponseEntity<AnswerQuestionUseCase.Response> createAnswer(
             @PathVariable("questionId") String questionId,
@@ -79,6 +88,7 @@ public class QaController {
         return ResponseEntity.ok(answerQuestionUseCase.execute(request));
     }
 
+    /** Принимает голос за вопрос или ответ. */
     @PostMapping("/votes")
     public ResponseEntity<VoteUseCase.Response> vote(@RequestBody VoteBody body) {
         log.info("POST /votes");

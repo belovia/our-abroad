@@ -4,11 +4,16 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Фабрика {@link SpecialistReview}: новый отзыв и восстановление из БД.
+ * См. openspec/docs/ssot/specialists.md.
+ */
 public final class SpecialistReviewFactory {
 
     private SpecialistReviewFactory() {
     }
 
+    /** Восстанавливает отзыв из строки БД. */
     public static SpecialistReview fromDb(
             String id,
             String bookingId,
@@ -29,6 +34,7 @@ public final class SpecialistReviewFactory {
                 .build();
     }
 
+    /** Создаёт новый отзыв с идентификатором и временем создания. */
     public static SpecialistReview create(
             String bookingId,
             String authorId,

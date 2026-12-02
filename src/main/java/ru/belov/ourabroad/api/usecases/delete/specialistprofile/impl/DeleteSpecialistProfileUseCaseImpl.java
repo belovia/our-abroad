@@ -11,6 +11,7 @@ import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.core.domain.SpecialistProfile;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
+/** Реализация {@link DeleteSpecialistProfileUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

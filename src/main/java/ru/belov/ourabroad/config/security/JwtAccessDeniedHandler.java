@@ -13,6 +13,10 @@ import ru.belov.ourabroad.web.validators.ErrorCode;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * Обработчик отказа в доступе: формирует ответ при недостатке прав.
+ * Формат ответа — в openspec/docs/ssot/http-and-errors.md; роли — в openspec/docs/ssot/identity.md.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {

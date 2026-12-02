@@ -12,6 +12,9 @@ import ru.belov.ourabroad.core.domain.User;
 import ru.belov.ourabroad.core.enums.UserStatus;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
+/**
+ * Реализация {@link AuthService}.
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -20,6 +23,10 @@ public class AuthServiceImpl implements AuthService {
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
 
+    /**
+     * Порядок проверок: ввод → поиск по email → статус (BLOCKED, затем не ACTIVE) → пароль.
+     * См. openspec/docs/ssot/identity.md.
+     */
     @Override
     public User authenticateByEmailAndPassword(String email, String rawPassword, Context context) {
         if (!context.isSuccess()) {

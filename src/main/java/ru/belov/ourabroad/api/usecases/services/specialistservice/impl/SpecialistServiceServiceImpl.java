@@ -15,6 +15,7 @@ import static ru.belov.ourabroad.web.validators.ErrorCode.REQUEST_VALIDATION_ERR
 import static ru.belov.ourabroad.web.validators.ErrorCode.SERVICE_NOT_AVAILABLE;
 import static ru.belov.ourabroad.web.validators.ErrorCode.SPECIALIST_SERVICE_NOT_FOUND;
 
+/** Реализация {@link SpecialistServiceService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

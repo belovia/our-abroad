@@ -26,6 +26,9 @@ import static ru.belov.ourabroad.web.validators.ErrorCode.COMMENT_NOT_FOUND;
 import static ru.belov.ourabroad.web.validators.ErrorCode.FIELD_REQUIRED;
 import static ru.belov.ourabroad.web.validators.ErrorCode.REQUEST_VALIDATION_ERROR;
 
+/**
+ * Реализация {@link CommentService}.
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j

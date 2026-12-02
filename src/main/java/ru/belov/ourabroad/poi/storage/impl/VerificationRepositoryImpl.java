@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link VerificationRepository} на {@code NamedParameterJdbcTemplate}. */
 @Repository
 @RequiredArgsConstructor
 public class VerificationRepositoryImpl implements VerificationRepository {

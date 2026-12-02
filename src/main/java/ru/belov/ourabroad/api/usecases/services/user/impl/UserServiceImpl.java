@@ -13,6 +13,7 @@ import java.util.Optional;
 import static ru.belov.ourabroad.web.validators.ErrorCode.USER_NOT_FOUND;
 import static ru.belov.ourabroad.web.validators.ErrorCode.REQUEST_VALIDATION_ERROR;
 
+/** Реализация {@link UserService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

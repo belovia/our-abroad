@@ -7,6 +7,10 @@ import lombok.Setter;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Профиль пользователя: отображаемое имя, аватар, bio, страна, город, языки.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Getter
 @Setter
 public class Profile {
@@ -23,6 +27,7 @@ public class Profile {
         this.userId = userId;
     }
 
+    /** Создаёт профиль для заданного пользователя. */
     public static Profile create(
             String userId,
             String displayName,
@@ -46,6 +51,7 @@ public class Profile {
         return profile;
     }
 
+    /** Заменяет изменяемые поля профиля. */
     public void update(
             String displayName,
             String avatarUrl,

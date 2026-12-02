@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
+/** Маппер строки таблицы {@code bookings} в {@code Booking}. */
 @Component
 public class BookingRowMapper implements RowMapper<Booking> {
 

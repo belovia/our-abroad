@@ -7,10 +7,15 @@ import ru.belov.ourabroad.core.enums.VerificationType;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/**
+ * Фабрика {@link Verification}: восстановление из БД и создание новой.
+ * См. openspec/docs/ssot/verification.md
+ */
 public final class VerificationFactory {
 
     private VerificationFactory() {}
 
+    /** Восстанавливает верификацию из строки хранилища. */
     public static Verification fromDb(
             String id,
             String userId,
@@ -31,6 +36,7 @@ public final class VerificationFactory {
         );
     }
 
+    /** Создаёт новую верификацию с начальным статусом. */
     public static Verification newVerification(
             String id,
             String userId,

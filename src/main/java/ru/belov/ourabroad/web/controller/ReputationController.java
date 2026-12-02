@@ -14,6 +14,10 @@ import ru.belov.ourabroad.api.usecases.change.reputation.AddReputationPointsUseC
 import ru.belov.ourabroad.api.usecases.create.reputation.CreateReputationUseCase;
 import ru.belov.ourabroad.api.usecases.get.reputation.GetReputationByUserIdUseCase;
 
+/**
+ * HTTP-вход для репутации: делегирует use case.
+ * См. openspec/docs/ssot/reputation.md.
+ */
 @RestController
 @RequestMapping("/api/reputations")
 @RequiredArgsConstructor
@@ -24,18 +28,21 @@ public class ReputationController {
     private final GetReputationByUserIdUseCase getReputationByUserIdUseCase;
     private final AddReputationPointsUseCase addReputationPointsUseCase;
 
+    /** Создаёт репутацию текущего пользователя. */
     @PostMapping
     public ResponseEntity<CreateReputationUseCase.Response> create() {
         log.info("Request to create reputation for current user");
         return ResponseEntity.ok(createReputationUseCase.execute(new CreateReputationUseCase.Request()));
     }
 
+    /** Возвращает репутацию текущего пользователя. */
     @GetMapping
     public ResponseEntity<GetReputationByUserIdUseCase.Response> getMine() {
         log.info("Request to get reputation for current user");
         return ResponseEntity.ok(getReputationByUserIdUseCase.execute(new GetReputationByUserIdUseCase.Request()));
     }
 
+    /** Начисляет очки репутации пользователю (доступ администратора). */
     @PatchMapping("/points")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AddReputationPointsUseCase.Response> addPoints(

@@ -14,6 +14,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 
 import java.util.Set;
 
+/** Реализация {@link GetSpecialistProfileByIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

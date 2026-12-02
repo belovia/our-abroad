@@ -9,6 +9,10 @@ import java.util.regex.Pattern;
 import static ru.belov.ourabroad.api.usecases.create.user.CreateUserUseCase.Request;
 import static ru.belov.ourabroad.web.validators.ErrorCode.*;
 
+/**
+ * Проверки полей пользователя и профиля (email, телефон, пароль, мессенджеры, имя, bio); ошибка фиксируется в {@code Context}.
+ * Правила форматов и порядок проверок пароля — в openspec/docs/ssot/identity.md.
+ */
 @Component
 public class UserValidator {
 
@@ -27,12 +31,14 @@ public class UserValidator {
     private static final Pattern PASSWORD_HAS_DIGIT =
             Pattern.compile(".*\\d.*");
 
+    /** Проверяет email, телефон и пароль запроса создания пользователя. */
     public void validateCreateUserRequest(Request request, Context context) {
         validateEmail(request.email(), context);
         validatePhone(request.phone(), context);
         validatePassword(request.password(), context);
     }
 
+    /** Проверяет, что идентификатор пользователя задан. */
     public void validateId(String id, Context context) {
         if (!context.isSuccess()) {
             return;
@@ -42,6 +48,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет обязательность и формат email. */
     public void validateEmail(String email, Context context) {
         if (!context.isSuccess()) {
             return;
@@ -56,6 +63,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет формат телефона, если он передан. */
     public void validatePhone(String phone, Context context) {
         if (!context.isSuccess()) {
             return;
@@ -65,6 +73,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет новый пароль; возвращается первая найденная ошибка. */
     public void validatePassword(String password, Context context) {
         if (!context.isSuccess()) {
             return;
@@ -90,6 +99,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет формат Telegram-имени, если оно передано. */
     public void validateTelegram(String username, Context context) {
         if (!context.isSuccess()) {
             return;
@@ -101,6 +111,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет длину имени для отображения, если оно передано. */
     public void validateDisplayName(String displayName, Context context) {
         if (!context.isSuccess() || displayName == null) {
             return;
@@ -114,6 +125,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет длину bio, если оно передано. */
     public void validateBio(String bio, Context context) {
         if (!context.isSuccess() || bio == null) {
             return;
@@ -123,6 +135,7 @@ public class UserValidator {
         }
     }
 
+    /** Проверяет формат номера WhatsApp, если он передан. */
     public void validateWhatsapp(String phone, Context context) {
         if (!context.isSuccess()) {
             return;

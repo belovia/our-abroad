@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link SpecialistProfileRepository}. */
 @Repository
 @RequiredArgsConstructor
 public class SpecialistProfileRepositoryImpl implements SpecialistProfileRepository {

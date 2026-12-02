@@ -8,6 +8,7 @@ import ru.belov.ourabroad.core.domain.SpecialistServiceFactory;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/** Маппер строки БД в {@link ru.belov.ourabroad.core.domain.SpecialistService}. */
 @Component
 public class SpecialistServiceRowMapper implements RowMapper<SpecialistService> {
 

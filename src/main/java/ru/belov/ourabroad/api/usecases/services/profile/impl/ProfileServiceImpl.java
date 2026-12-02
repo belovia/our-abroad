@@ -9,6 +9,7 @@ import ru.belov.ourabroad.core.domain.ProfileFactory;
 import ru.belov.ourabroad.poi.storage.ProfileRepository;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
+/** Реализация {@link ProfileService}. */
 @Component
 @RequiredArgsConstructor
 public class ProfileServiceImpl implements ProfileService {

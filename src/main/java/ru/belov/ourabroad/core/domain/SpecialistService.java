@@ -7,6 +7,10 @@ import lombok.ToString;
 
 import java.util.Objects;
 
+/**
+ * Услуга специалиста: название, описание, цена, валюта, признак активности.
+ * См. openspec/docs/ssot/specialists.md.
+ */
 @Getter
 @Setter
 @ToString

@@ -15,6 +15,9 @@ import ru.belov.ourabroad.core.domain.User;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 import ru.belov.ourabroad.web.validators.UserValidator;
 
+/**
+ * Реализация {@code CreateReputationUseCase}.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j

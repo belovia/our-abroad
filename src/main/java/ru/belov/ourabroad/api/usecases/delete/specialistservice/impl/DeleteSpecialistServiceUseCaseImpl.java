@@ -9,6 +9,7 @@ import ru.belov.ourabroad.api.usecases.services.specialistservice.SpecialistServ
 import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
+/** Реализация {@link DeleteSpecialistServiceUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

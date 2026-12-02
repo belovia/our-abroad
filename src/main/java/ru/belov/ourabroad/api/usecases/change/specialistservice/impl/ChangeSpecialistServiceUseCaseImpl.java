@@ -12,6 +12,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 import static ru.belov.ourabroad.web.validators.ErrorCode.PRICE_MUST_BE_BIGGER_THAN_ZERO;
 import static ru.belov.ourabroad.web.validators.ErrorCode.SUCCESS;
 
+/** Реализация {@link ChangeSpecialistServiceUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

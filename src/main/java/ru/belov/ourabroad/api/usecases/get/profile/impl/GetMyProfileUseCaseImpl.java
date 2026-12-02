@@ -9,6 +9,7 @@ import ru.belov.ourabroad.config.security.CurrentUserProvider;
 import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.core.domain.Profile;
 
+/** Реализация {@link GetMyProfileUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

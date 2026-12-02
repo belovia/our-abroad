@@ -7,6 +7,7 @@ import ru.belov.ourabroad.core.domain.Answer;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/** Маппер строки результата в {@link Answer}. */
 @Component
 public class AnswerRowMapper implements RowMapper<Answer> {
 

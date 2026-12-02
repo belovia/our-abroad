@@ -13,6 +13,9 @@ import java.util.Optional;
 import static ru.belov.ourabroad.web.validators.ErrorCode.REPUTATION_NOT_FOUND;
 import static ru.belov.ourabroad.web.validators.ErrorCode.REQUEST_VALIDATION_ERROR;
 
+/**
+ * Реализация {@code ReputationService}.
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j

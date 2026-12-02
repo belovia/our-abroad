@@ -12,6 +12,7 @@ import ru.belov.ourabroad.poi.storage.VoteRepository;
 
 import static ru.belov.ourabroad.web.validators.ErrorCode.VOTE_UPDATE_FAILED;
 
+/** Реализация {@link VotePersistenceService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

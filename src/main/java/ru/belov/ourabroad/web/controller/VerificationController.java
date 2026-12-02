@@ -17,6 +17,10 @@ import ru.belov.ourabroad.api.usecases.create.verification.CreateVerificationUse
 import ru.belov.ourabroad.api.usecases.get.verification.GetVerificationByIdUseCase;
 import ru.belov.ourabroad.api.usecases.get.verification.GetVerificationsByUserIdUseCase;
 
+/**
+ * REST-контроллер верификаций: {@code /api/verifications}; делегирует use case.
+ * См. openspec/docs/ssot/verification.md и openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/verifications")
 @RequiredArgsConstructor
@@ -29,6 +33,7 @@ public class VerificationController {
     private final CompleteVerificationUseCase completeVerificationUseCase;
     private final RejectVerificationUseCase rejectVerificationUseCase;
 
+    /** Создаёт верификацию для текущего пользователя. */
     @PostMapping
     public ResponseEntity<CreateVerificationUseCase.Response> create(
             @RequestBody CreateVerificationUseCase.Request request
@@ -37,6 +42,7 @@ public class VerificationController {
         return ResponseEntity.ok(createVerificationUseCase.execute(request));
     }
 
+    /** Возвращает верификацию по идентификатору. */
     @GetMapping("/by-id")
     public ResponseEntity<GetVerificationByIdUseCase.Response> getById(
             @RequestParam("id") String verificationId
@@ -46,12 +52,14 @@ public class VerificationController {
         return ResponseEntity.ok(getVerificationByIdUseCase.execute(request));
     }
 
+    /** Возвращает верификации текущего пользователя. */
     @GetMapping("/mine")
     public ResponseEntity<GetVerificationsByUserIdUseCase.Response> listMine() {
         log.info("Request to list verifications for current user");
         return ResponseEntity.ok(getVerificationsByUserIdUseCase.execute(new GetVerificationsByUserIdUseCase.Request()));
     }
 
+    /** Завершает верификацию (use case {@code CompleteVerificationUseCase}). */
     @PatchMapping("/{id}/complete")
     public ResponseEntity<CompleteVerificationUseCase.Response> complete(
             @PathVariable("id") String verificationId
@@ -61,6 +69,7 @@ public class VerificationController {
         return ResponseEntity.ok(completeVerificationUseCase.execute(request));
     }
 
+    /** Отклоняет верификацию (use case {@code RejectVerificationUseCase}). */
     @PatchMapping("/{id}/reject")
     public ResponseEntity<RejectVerificationUseCase.Response> reject(
             @PathVariable("id") String verificationId

@@ -5,6 +5,7 @@ import lombok.Setter;
 
 import java.util.Set;
 
+/** Запрос изменения профиля специалиста; см. openspec/docs/ssot/specialists.md. */
 @Getter
 @Setter
 public class ChangeSpecialistProfileRequest {

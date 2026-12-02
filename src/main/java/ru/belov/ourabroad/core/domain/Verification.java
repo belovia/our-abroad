@@ -9,6 +9,10 @@ import ru.belov.ourabroad.core.enums.VerificationType;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+/**
+ * Верификация пользователя заданного типа (в т.ч. по связанной сущности).
+ * См. openspec/docs/ssot/verification.md
+ */
 @Getter
 @Setter
 public class Verification {
@@ -34,6 +38,7 @@ public class Verification {
         this.createdAt = createdAt;
     }
 
+    /** Собирает верификацию; обязательные поля проверяются, остальное — см. SSOT. */
     public static Verification create(
             String id,
             String userId,
@@ -60,16 +65,19 @@ public class Verification {
         return v;
     }
 
+    /** Переводит верификацию в завершённое состояние; правила переходов — в SSOT. */
     public void verify() {
         this.status = VerificationStatus.VERIFIED;
         this.verifiedAt = LocalDateTime.now();
     }
 
+    /** Переводит верификацию в отклонённое состояние; правила переходов — в SSOT. */
     public void reject() {
         this.status = VerificationStatus.REJECTED;
         this.verifiedAt = LocalDateTime.now();
     }
 
+    /** Проверяет, находится ли верификация в начальном статусе; см. SSOT. */
     public boolean isPending() {
         return status == VerificationStatus.PENDING;
     }

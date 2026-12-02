@@ -1,5 +1,9 @@
 package ru.belov.ourabroad.core.domain;
 
+/**
+ * Имена именованных SQL-параметров полей пользователя и связанных сущностей.
+ * См. openspec/docs/ssot/persistence.md и openspec/docs/ssot/identity.md.
+ */
 public class NameSpaces {
 
     public static final String USER_ID = "userId";

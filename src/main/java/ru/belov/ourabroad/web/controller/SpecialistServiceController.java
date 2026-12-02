@@ -18,6 +18,10 @@ import ru.belov.ourabroad.api.usecases.create.specialistservice.CreateSpecialist
 import ru.belov.ourabroad.api.usecases.delete.specialistservice.DeleteSpecialistServiceUseCase;
 import ru.belov.ourabroad.api.usecases.get.specialistservice.GetServicesByProfileIdUseCase;
 
+/**
+ * HTTP-адаптер {@code /api/specialist-services}: создание, изменение, удаление и список услуг специалиста.
+ * Только вызывает use case; нормы — в openspec/docs/ssot/specialists.md и openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/specialist-services")
 @RequiredArgsConstructor
@@ -29,6 +33,7 @@ public class SpecialistServiceController {
     private final DeleteSpecialistServiceUseCase deleteSpecialistServiceUseCase;
     private final GetServicesByProfileIdUseCase getServicesByProfileIdUseCase;
 
+    /** Создаёт услугу через {@link CreateSpecialistServiceUseCase}. */
     @PostMapping
     public ResponseEntity<CreateSpecialistServiceUseCase.Response> create(
             @RequestBody CreateSpecialistServiceUseCase.Request request
@@ -38,6 +43,7 @@ public class SpecialistServiceController {
         return ResponseEntity.ok(response);
     }
 
+    /** Меняет услугу через {@link ChangeSpecialistServiceUseCase}. */
     @PatchMapping
     public ResponseEntity<ChangeSpecialistServiceUseCase.Response> update(
             @RequestBody ChangeSpecialistServiceUseCase.Request request
@@ -47,6 +53,7 @@ public class SpecialistServiceController {
         return ResponseEntity.ok(response);
     }
 
+    /** Удаляет услугу через {@link DeleteSpecialistServiceUseCase}; статус ответа по исходу сценария. */
     @DeleteMapping("/{serviceId}")
     public ResponseEntity<DeleteSpecialistServiceUseCase.Response> delete(
             @PathVariable("serviceId") String serviceId
@@ -59,6 +66,7 @@ public class SpecialistServiceController {
         return ResponseEntity.ok(response);
     }
 
+    /** Возвращает услуги профиля через {@link GetServicesByProfileIdUseCase}. */
     @GetMapping
     public ResponseEntity<GetServicesByProfileIdUseCase.Response> listByProfile(
             @RequestParam("profileId") String profileId

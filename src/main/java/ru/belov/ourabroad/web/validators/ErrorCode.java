@@ -1,5 +1,9 @@
 package ru.belov.ourabroad.web.validators;
 
+/**
+ * Коды исхода сценария и клиентские сообщения; фиксируются в {@code Context}.
+ * Список кодов и тексты — в openspec/docs/ssot/http-and-errors.md; здесь не дублируются.
+ */
 public enum ErrorCode {
 
     SUCCESS("Успешно"),
@@ -97,15 +101,18 @@ public enum ErrorCode {
         this.message = message;
     }
 
+    /** Текст сообщения для ответа API. */
     public String getMessage() {
         return message;
     }
 
+    /** Текст сообщения с подстановкой аргументов через {@link String#format}. */
     public String getMessage(Object... args) {
         return String.format(message, args);
     }
 
     // Можно добавить коды ошибок для клиента
+    /** Машинное имя кода (имя константы в нижнем регистре). */
     public String getCode() {
         return name().toLowerCase();
     }

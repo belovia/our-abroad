@@ -9,6 +9,10 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
+/**
+ * Принципал, восстановленный из JWT: идентификатор, email и роли.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Getter
 public class JwtUserPrincipal implements UserDetails {
 

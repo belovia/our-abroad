@@ -6,6 +6,10 @@ import ru.belov.ourabroad.core.enums.VoteType;
 
 import java.util.Objects;
 
+/**
+ * Голос пользователя за вопрос или ответ.
+ * См. openspec/docs/ssot/qa.md
+ */
 @Getter
 @Setter
 public class Vote {
@@ -22,6 +26,7 @@ public class Vote {
         this.type = type;
     }
 
+    /** Собирает голос; все поля обязательны. */
     public static Vote create(String id, String userId, String entityId, VoteType type) {
         Objects.requireNonNull(id);
         Objects.requireNonNull(userId);

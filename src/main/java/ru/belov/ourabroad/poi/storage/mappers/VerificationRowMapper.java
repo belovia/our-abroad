@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
+/** Маппер строки результата в {@link Verification}. */
 @Component
 public class VerificationRowMapper implements RowMapper<Verification> {
 

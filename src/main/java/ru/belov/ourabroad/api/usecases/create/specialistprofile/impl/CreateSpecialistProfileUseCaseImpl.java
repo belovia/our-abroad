@@ -14,6 +14,7 @@ import ru.belov.ourabroad.core.domain.SpecialistProfileFactory;
 import static ru.belov.ourabroad.web.validators.ErrorCode.SUCCESS;
 import static ru.belov.ourabroad.web.validators.ErrorCode.USER_ID_REQUIRED;
 
+/** Реализация {@link CreateSpecialistProfileUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -20,6 +20,7 @@ import static ru.belov.ourabroad.web.validators.ErrorCode.EMAIL_ALREADY_EXISTS;
 import static ru.belov.ourabroad.web.validators.ErrorCode.PHONE_ALREADY_EXISTS;
 import static ru.belov.ourabroad.web.validators.ErrorCode.SUCCESS;
 
+/** Реализация {@link CreateUserUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

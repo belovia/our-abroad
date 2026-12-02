@@ -11,6 +11,7 @@ import ru.belov.ourabroad.poi.storage.sql.SpecialistServiceSql;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/** Реализация {@link SpecialistServiceRepository}. */
 @Repository
 @RequiredArgsConstructor
 public class SpecialistServiceRepositoryImpl implements SpecialistServiceRepository {

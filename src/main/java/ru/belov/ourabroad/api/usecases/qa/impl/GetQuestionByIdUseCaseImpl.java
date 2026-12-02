@@ -11,6 +11,7 @@ import ru.belov.ourabroad.core.domain.Question;
 import ru.belov.ourabroad.web.dto.qa.read.QuestionResponse;
 import ru.belov.ourabroad.web.validators.FieldValidator;
 
+/** Реализация {@link GetQuestionByIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

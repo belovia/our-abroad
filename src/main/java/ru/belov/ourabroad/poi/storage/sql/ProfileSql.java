@@ -2,6 +2,7 @@ package ru.belov.ourabroad.poi.storage.sql;
 
 import java.util.Set;
 
+/** SQL-константы для таблицы профилей. */
 public class ProfileSql {
 
     public static String joinLanguages(Set<String> languages) {

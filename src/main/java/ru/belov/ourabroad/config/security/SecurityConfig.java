@@ -15,6 +15,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Конфигурация Spring Security: stateless-цепочка фильтров с JWT, публичные маршруты, кодировщик паролей.
+ * Норма доступа и ролей — в openspec/docs/ssot/identity.md; слой — в openspec/docs/ssot/layers.md.
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -26,6 +30,7 @@ public class SecurityConfig {
     private final JwtAuthenticationEntryPoint authenticationEntryPoint;
     private final JwtAccessDeniedHandler accessDeniedHandler;
 
+    /** Собирает цепочку фильтров: правила доступа к маршрутам и подключение JWT-фильтра. */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -69,6 +74,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /** Кодировщик паролей приложения (BCrypt). */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

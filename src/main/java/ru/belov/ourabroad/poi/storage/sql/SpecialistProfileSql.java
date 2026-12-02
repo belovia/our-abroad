@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-запросы таблицы профилей специалиста; см. openspec/docs/ssot/persistence.md. */
 public class SpecialistProfileSql {
 
     public static final String FIND_BY_ID = """

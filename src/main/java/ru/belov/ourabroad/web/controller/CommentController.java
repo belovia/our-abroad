@@ -21,6 +21,10 @@ import ru.belov.ourabroad.web.dto.comment.CreateCommentBody;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * HTTP-вход комментариев: создание, лайк и список; вызывает use case.
+ * См. openspec/docs/ssot/comments.md, openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/comments")
 @RequiredArgsConstructor
@@ -31,6 +35,9 @@ public class CommentController {
     private final GetCommentsUseCase getCommentsUseCase;
     private final LikeCommentUseCase likeCommentUseCase;
 
+    /**
+     * {@code POST /api/comments} — создать комментарий.
+     */
     @PostMapping
     public ResponseEntity<CreateCommentUseCase.Response> createComment(@RequestBody CreateCommentBody body) {
         log.info("POST /api/comments");
@@ -43,6 +50,9 @@ public class CommentController {
         return ResponseEntity.ok(createCommentUseCase.execute(request));
     }
 
+    /**
+     * {@code POST /api/comments/{id}/like} — переключить лайк.
+     */
     @PostMapping("/{id}/like")
     public ResponseEntity<LikeCommentUseCase.Response> likeComment(
             @PathVariable("id") String commentId
@@ -51,6 +61,9 @@ public class CommentController {
         return ResponseEntity.ok(likeCommentUseCase.execute(new LikeCommentUseCase.Request(commentId)));
     }
 
+    /**
+     * {@code GET /api/comments} — список комментариев сущности; разбор {@code sort}, {@code page} и {@code size} здесь.
+     */
     @GetMapping
     public ResponseEntity<GetCommentsUseCase.Response> getComments(
             @RequestParam String entityId,

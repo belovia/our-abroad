@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link ProfileRepository}. */
 @Repository
 @RequiredArgsConstructor
 @Slf4j

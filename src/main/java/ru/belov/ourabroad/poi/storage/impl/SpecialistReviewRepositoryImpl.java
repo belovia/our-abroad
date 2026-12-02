@@ -11,6 +11,7 @@ import ru.belov.ourabroad.poi.storage.sql.SpecialistReviewSql;
 import java.util.List;
 import java.util.Map;
 
+/** Реализация {@link SpecialistReviewRepository}. */
 @Repository
 @RequiredArgsConstructor
 public class SpecialistReviewRepositoryImpl implements SpecialistReviewRepository {

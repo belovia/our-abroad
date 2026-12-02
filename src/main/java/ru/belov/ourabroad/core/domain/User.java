@@ -8,6 +8,10 @@ import ru.belov.ourabroad.core.security.AppRoles;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
+/**
+ * Учётная запись: контакты, статус, роли, метки входа.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Setter
 @Getter
 @ToString

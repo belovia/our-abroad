@@ -14,6 +14,7 @@ import ru.belov.ourabroad.core.enums.QaVoteTarget;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 import ru.belov.ourabroad.web.validators.FieldValidator;
 
+/** Реализация {@link VoteUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

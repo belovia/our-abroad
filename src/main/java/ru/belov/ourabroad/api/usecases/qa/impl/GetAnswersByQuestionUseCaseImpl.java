@@ -15,6 +15,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 
 import java.util.List;
 
+/** Реализация {@link GetAnswersByQuestionUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

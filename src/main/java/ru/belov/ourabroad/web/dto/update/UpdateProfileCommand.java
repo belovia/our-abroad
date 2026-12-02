@@ -5,6 +5,7 @@ import lombok.Getter;
 
 import java.util.Set;
 
+/** Команда обновления профиля. */
 @Getter
 @Builder
 public class UpdateProfileCommand {

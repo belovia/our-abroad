@@ -7,9 +7,15 @@ import ru.belov.ourabroad.core.enums.CommentEntityType;
 
 import java.util.List;
 
+/**
+ * Шаги создания и чтения комментариев; вызывается use case.
+ * См. openspec/docs/ssot/comments.md.
+ */
 public interface CommentService {
 
     /**
+     * Создаёт комментарий и сохраняет его.
+     *
      * @return id сохранённого комментария или {@code null} при ошибке (см. {@link Context})
      */
     String createComment(
@@ -21,6 +27,9 @@ public interface CommentService {
             Context context
     );
 
+    /**
+     * Загружает ветки комментариев сущности.
+     */
     List<CommentThreadView> getCommentThreads(
             String entityId,
             CommentEntityType entityType,

@@ -1,5 +1,8 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/**
+ * SQL-константы для таблицы пользователей.
+ */
 public class UserSql {
 
     public static final String FIND_BY_ID = """

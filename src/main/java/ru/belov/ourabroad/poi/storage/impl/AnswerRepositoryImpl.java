@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link AnswerRepository} на {@code NamedParameterJdbcTemplate}. */
 @Repository
 @RequiredArgsConstructor
 public class AnswerRepositoryImpl implements AnswerRepository {

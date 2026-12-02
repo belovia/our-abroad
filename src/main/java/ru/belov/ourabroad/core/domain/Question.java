@@ -8,6 +8,10 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Вопрос пользователя в Q&amp;A.
+ * См. openspec/docs/ssot/qa.md
+ */
 @Getter
 @Setter
 public class Question {
@@ -41,6 +45,7 @@ public class Question {
         this.createdAt = createdAt;
     }
 
+    /** Собирает вопрос; обязательные поля проверяются, пустые теги и время создания подставляются. */
     public static Question create(
             String id,
             String authorId,

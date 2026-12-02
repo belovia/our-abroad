@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Запрос частичного обновления учётных данных пользователя; незаданные поля не меняются. */
 @Builder
 @Getter
 @Setter

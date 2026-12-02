@@ -12,6 +12,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 
 import java.util.Set;
 
+/** Реализация {@link GetServicesByProfileIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

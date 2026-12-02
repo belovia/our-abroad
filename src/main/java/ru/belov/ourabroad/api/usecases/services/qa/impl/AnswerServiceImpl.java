@@ -22,6 +22,7 @@ import static ru.belov.ourabroad.web.validators.ErrorCode.ENTITY_VOTE_UPDATE_FAI
 import static ru.belov.ourabroad.web.validators.ErrorCode.PERMISSION_DENIED;
 import static ru.belov.ourabroad.web.validators.ErrorCode.QUESTION_NOT_FOUND;
 
+/** Реализация {@link AnswerService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

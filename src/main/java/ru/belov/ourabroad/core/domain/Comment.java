@@ -7,6 +7,10 @@ import ru.belov.ourabroad.core.enums.CommentEntityType;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+/**
+ * Комментарий к статье, обсуждению или ответу.
+ * См. openspec/docs/ssot/comments.md.
+ */
 @Getter
 @Setter
 public class Comment {

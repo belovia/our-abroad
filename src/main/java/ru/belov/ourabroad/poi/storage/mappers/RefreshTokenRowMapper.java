@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
+/** Маппинг строки ResultSet → {@link RefreshToken}. */
 @Component
 public class RefreshTokenRowMapper implements RowMapper<RefreshToken> {
 

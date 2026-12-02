@@ -9,6 +9,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Хранилище комментариев. Таблицы — openspec/docs/ssot/persistence.md; правила — openspec/docs/ssot/comments.md.
+ */
 public interface CommentRepository {
 
     void save(Comment comment);

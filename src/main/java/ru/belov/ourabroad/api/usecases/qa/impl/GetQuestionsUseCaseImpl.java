@@ -17,6 +17,7 @@ import java.util.List;
 
 import static ru.belov.ourabroad.web.validators.ErrorCode.REQUEST_VALIDATION_ERROR;
 
+/** Реализация {@link GetQuestionsUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

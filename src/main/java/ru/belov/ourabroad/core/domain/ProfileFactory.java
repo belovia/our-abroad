@@ -4,10 +4,15 @@ import ru.belov.ourabroad.core.domain.Profile;
 
 import java.util.Set;
 
+/**
+ * Фабрика {@link Profile}: пустой профиль, новый профиль и восстановление из БД.
+ * См. openspec/docs/ssot/identity.md.
+ */
 public final class ProfileFactory {
 
     private ProfileFactory() {}
 
+    /** Создаёт пустой профиль для нового пользователя. */
     public static Profile createEmpty(String userId) {
         return Profile.create(
                 userId,
@@ -20,6 +25,7 @@ public final class ProfileFactory {
         );
     }
 
+    /** Создаёт профиль с основными полями (без аватара и bio). */
     public static Profile create(
             String userId,
             String displayName,
@@ -38,6 +44,7 @@ public final class ProfileFactory {
         );
     }
 
+    /** Восстанавливает профиль из строки БД. */
     public static Profile fromDb(
             String userId,
             String displayName,

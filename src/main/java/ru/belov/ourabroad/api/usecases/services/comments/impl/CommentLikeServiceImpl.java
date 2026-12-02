@@ -15,6 +15,9 @@ import java.util.Optional;
 
 import static ru.belov.ourabroad.web.validators.ErrorCode.COMMENT_NOT_FOUND;
 
+/**
+ * Реализация {@link CommentLikeService}.
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j

@@ -12,6 +12,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 import static ru.belov.ourabroad.web.validators.ErrorCode.DB_ERROR;
 import static ru.belov.ourabroad.web.validators.ErrorCode.SUCCESS;
 
+/** Реализация {@link ChangeSpecialistProfileUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

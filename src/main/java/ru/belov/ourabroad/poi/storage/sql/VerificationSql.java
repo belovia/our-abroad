@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-константы для таблицы верификаций. */
 public class VerificationSql {
 
     public static final String FIND_BY_ID = """

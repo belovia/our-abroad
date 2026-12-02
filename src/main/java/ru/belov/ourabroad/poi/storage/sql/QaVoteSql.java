@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-константы для таблицы голосов Q&amp;A. */
 public final class QaVoteSql {
 
     private QaVoteSql() {}

@@ -4,6 +4,7 @@ import lombok.Getter;
 
 import java.util.Set;
 
+/** Запрос обновления профиля. */
 @Getter
 public class UpdateProfileRequest {
     private String userId;

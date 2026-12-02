@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+/** Реализация {@link CurrentUserProvider} поверх {@code SecurityContextHolder}. */
 @Component
 public class SecurityCurrentUserProvider implements CurrentUserProvider {
 

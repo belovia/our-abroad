@@ -7,6 +7,9 @@ import ru.belov.ourabroad.core.domain.CommentLike;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Строка таблицы {@code comment_likes} → {@link CommentLike}.
+ */
 @Component
 public class CommentLikeRowMapper implements RowMapper<CommentLike> {
 

@@ -15,6 +15,7 @@ import ru.belov.ourabroad.web.validators.ErrorCode;
 
 import java.util.List;
 
+/** Реализация {@link GetSpecialistBookingsUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j
