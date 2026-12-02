@@ -3,6 +3,10 @@ package ru.belov.ourabroad.core.domain;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Лайк комментария от пользователя.
+ * См. openspec/docs/ssot/comments.md.
+ */
 public record CommentLike(
         String id,
         String userId,

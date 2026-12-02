@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-запросы таблицы услуг специалиста; см. openspec/docs/ssot/persistence.md. */
 public final class SpecialistServiceSql {
 
     private SpecialistServiceSql() {

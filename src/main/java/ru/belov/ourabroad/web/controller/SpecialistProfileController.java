@@ -19,6 +19,10 @@ import ru.belov.ourabroad.api.usecases.delete.specialistprofile.DeleteSpecialist
 import ru.belov.ourabroad.api.usecases.get.specialistprofile.GetSpecialistProfileByIdUseCase;
 import ru.belov.ourabroad.api.usecases.get.specialistprofile.GetSpecialistProfileByUserIdUseCase;
 
+/**
+ * HTTP-адаптер {@code /api/specialist-profiles}: создание, чтение, изменение и удаление профиля специалиста.
+ * Только вызывает use case; нормы доступа и ответов — в openspec/docs/ssot/specialists.md и openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/specialist-profiles")
 @RequiredArgsConstructor
@@ -31,6 +35,7 @@ public class SpecialistProfileController {
     private final ChangeSpecialistProfileUseCase changeSpecialistProfileUseCase;
     private final DeleteSpecialistProfileUseCase deleteSpecialistProfileUseCase;
 
+    /** Создаёт профиль специалиста через {@link CreateSpecialistProfileUseCase}. */
     @PostMapping
     public ResponseEntity<CreateSpecialistProfileUseCase.Response> create(
             @RequestBody CreateSpecialistProfileUseCase.Request request
@@ -40,6 +45,7 @@ public class SpecialistProfileController {
         return ResponseEntity.ok(response);
     }
 
+    /** Читает профиль по {@code profileId} через {@link GetSpecialistProfileByIdUseCase}. */
     @GetMapping("/by-id")
     public ResponseEntity<GetSpecialistProfileByIdUseCase.Response> getById(
             @RequestParam("profileId") String profileId
@@ -50,6 +56,7 @@ public class SpecialistProfileController {
         return ResponseEntity.ok(response);
     }
 
+    /** Читает профиль по {@code userId} через {@link GetSpecialistProfileByUserIdUseCase}. */
     @GetMapping("/by-user")
     public ResponseEntity<GetSpecialistProfileByUserIdUseCase.Response> getByUserId(
             @RequestParam("userId") String userId
@@ -60,6 +67,7 @@ public class SpecialistProfileController {
         return ResponseEntity.ok(response);
     }
 
+    /** Меняет профиль через {@link ChangeSpecialistProfileUseCase}. */
     @PatchMapping
     public ResponseEntity<ChangeSpecialistProfileUseCase.Response> update(
             @RequestBody ChangeSpecialistProfileUseCase.Request request
@@ -69,6 +77,7 @@ public class SpecialistProfileController {
         return ResponseEntity.ok(response);
     }
 
+    /** Удаляет профиль через {@link DeleteSpecialistProfileUseCase}; статус ответа по исходу сценария. */
     @DeleteMapping("/{profileId}")
     public ResponseEntity<DeleteSpecialistProfileUseCase.Response> delete(
             @PathVariable("profileId") String profileId

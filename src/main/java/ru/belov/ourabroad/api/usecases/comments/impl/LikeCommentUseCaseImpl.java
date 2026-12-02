@@ -11,6 +11,9 @@ import ru.belov.ourabroad.config.security.CurrentUserProvider;
 import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.web.validators.FieldValidator;
 
+/**
+ * Реализация {@link LikeCommentUseCase}.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j

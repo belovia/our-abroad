@@ -6,6 +6,10 @@ import ru.belov.ourabroad.core.domain.*;
 
 import java.util.List;
 
+/**
+ * Сводное представление пользователя: профиль, репутация, профиль специалиста, верификации.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Getter
 @Builder
 public class UserProfileView {

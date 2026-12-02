@@ -8,6 +8,9 @@ import ru.belov.ourabroad.core.enums.CommentEntityType;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Строка таблицы {@code comments} → {@link Comment}.
+ */
 @Component
 public class CommentRowMapper implements RowMapper<Comment> {
 

@@ -10,6 +10,7 @@ import ru.belov.ourabroad.core.domain.SpecialistService;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 import ru.belov.ourabroad.web.validators.FieldValidator;
 
+/** Реализация {@link GetSpecialistServiceByServiceIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

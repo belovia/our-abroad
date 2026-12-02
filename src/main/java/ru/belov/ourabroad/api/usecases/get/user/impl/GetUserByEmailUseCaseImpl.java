@@ -9,6 +9,7 @@ import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.core.domain.User;
 import ru.belov.ourabroad.web.validators.UserValidator;
 
+/** Реализация {@link GetUserByEmailUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

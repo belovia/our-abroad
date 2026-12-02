@@ -19,3 +19,7 @@ Default roles as `Status:` on issue files: `needs-triage`, `needs-info`, `ready-
 ### Domain docs
 
 Single-context: `SSOT.md` + `openspec/docs/ssot/` as product norm; `GLOSSARY.md` and `docs/adr/` created lazily by domain skills. See `docs/agents/domain.md`.
+
+### Javadoc
+
+Стиль комментариев в `src/main`: `docs/agents/javadoc.md`. Норма поведения — в SSOT, не в Javadoc.

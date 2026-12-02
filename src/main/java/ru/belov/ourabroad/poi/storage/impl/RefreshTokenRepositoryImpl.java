@@ -11,6 +11,7 @@ import ru.belov.ourabroad.poi.storage.sql.RefreshTokenSql;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link RefreshTokenRepository}. */
 @Repository
 @RequiredArgsConstructor
 public class RefreshTokenRepositoryImpl implements RefreshTokenRepository {

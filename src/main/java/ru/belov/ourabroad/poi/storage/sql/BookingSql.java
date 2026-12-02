@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-запросы к таблице {@code bookings}. */
 public final class BookingSql {
 
     private BookingSql() {

@@ -8,6 +8,7 @@ import ru.belov.ourabroad.core.enums.VoteType;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/** Маппер строки результата в {@link Vote}. */
 @Component
 public class QaVoteRowMapper implements RowMapper<Vote> {
 

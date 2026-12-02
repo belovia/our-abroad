@@ -16,6 +16,7 @@ import ru.belov.ourabroad.core.enums.VoteType;
 
 import java.util.UUID;
 
+/** Реализация {@link VoteService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

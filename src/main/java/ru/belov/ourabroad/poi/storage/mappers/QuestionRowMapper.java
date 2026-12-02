@@ -8,6 +8,7 @@ import ru.belov.ourabroad.poi.storage.helper.QaTagsHelper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/** Маппер строки результата в {@link Question}. */
 @Component
 public class QuestionRowMapper implements RowMapper<Question> {
 

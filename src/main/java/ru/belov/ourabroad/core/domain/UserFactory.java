@@ -6,11 +6,16 @@ import ru.belov.ourabroad.core.security.AppRoles;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+/**
+ * Фабрика {@link User}: новый пользователь и восстановление из БД.
+ * См. openspec/docs/ssot/identity.md.
+ */
 public final class UserFactory {
 
     private UserFactory() {
     }
 
+    /** Восстанавливает пользователя из строки БД. */
     public static User fromDb(
             String id,
             String email,
@@ -39,6 +44,7 @@ public final class UserFactory {
         );
     }
 
+    /** Создаёт активного пользователя с ролью по умолчанию; пароль передаётся уже закодированным. */
     public static User newUser(
             String id,
             String email,

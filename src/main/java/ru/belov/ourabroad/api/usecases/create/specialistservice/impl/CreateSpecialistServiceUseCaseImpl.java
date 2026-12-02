@@ -11,6 +11,7 @@ import ru.belov.ourabroad.core.domain.SpecialistService;
 import ru.belov.ourabroad.core.domain.SpecialistServiceFactory;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
+/** Реализация {@link CreateSpecialistServiceUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -7,6 +7,10 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 
 import javax.sql.DataSource;
 
+/**
+ * Бины {@link JdbcTemplate} и {@link NamedParameterJdbcTemplate} для репозиториев {@code poi.storage}.
+ * См. openspec/docs/ssot/persistence.md и openspec/docs/ssot/layers.md.
+ */
 @Configuration
 public class JdbcConfig {
 

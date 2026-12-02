@@ -8,6 +8,10 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import javax.sql.DataSource;
 
+/**
+ * Менеджер транзакций JDBC ({@link DataSourceTransactionManager}) для сценариев.
+ * См. openspec/docs/ssot/layers.md и openspec/docs/ssot/persistence.md.
+ */
 @Configuration
 @EnableTransactionManagement
 public class TransactionConfig {

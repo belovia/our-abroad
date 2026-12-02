@@ -18,6 +18,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 import java.util.LinkedHashSet;
 import java.util.UUID;
 
+/** Реализация {@link CreateQuestionUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -11,6 +11,7 @@ import ru.belov.ourabroad.core.domain.Verification;
 
 import java.util.List;
 
+/** Реализация {@link GetVerificationsByUserIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

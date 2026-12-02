@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-запросы репутации для {@code ReputationRepositoryImpl}. */
 public class ReputationSql {
     private ReputationSql() {}
 

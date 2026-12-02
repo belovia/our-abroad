@@ -19,6 +19,7 @@ import ru.belov.ourabroad.web.validators.FieldValidator;
 
 import java.util.UUID;
 
+/** Реализация {@link AnswerQuestionUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

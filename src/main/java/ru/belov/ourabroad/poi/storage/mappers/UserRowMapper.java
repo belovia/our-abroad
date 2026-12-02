@@ -11,6 +11,9 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
+/**
+ * Маппинг строки ResultSet → {@link User}.
+ */
 @Component
 public class UserRowMapper implements RowMapper<User> {
 

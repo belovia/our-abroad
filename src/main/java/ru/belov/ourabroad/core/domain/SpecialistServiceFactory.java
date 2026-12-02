@@ -3,10 +3,15 @@ package ru.belov.ourabroad.core.domain;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Фабрика {@link SpecialistService}: новая услуга и восстановление из БД.
+ * См. openspec/docs/ssot/specialists.md.
+ */
 public class SpecialistServiceFactory {
 
     private SpecialistServiceFactory() {}
 
+    /** Восстанавливает услугу из строки БД. */
     public static SpecialistService fromDb(
             String id,
             String specialistId,
@@ -27,6 +32,7 @@ public class SpecialistServiceFactory {
         );
     }
 
+    /** Создаёт новую активную услугу с идентификатором. */
     public static SpecialistService create(
             String specialistId,
             String title,

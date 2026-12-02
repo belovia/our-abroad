@@ -6,11 +6,16 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Фабрика {@code Booking}: новая запись и восстановление из БД.
+ * См. openspec/docs/ssot/bookings.md.
+ */
 public final class BookingFactory {
 
     private BookingFactory() {
     }
 
+    /** Восстанавливает запись из строки БД без изменения полей. */
     public static Booking fromDb(
             String id,
             String userId,
@@ -31,6 +36,7 @@ public final class BookingFactory {
                 .build();
     }
 
+    /** Создаёт новую запись с генерируемым {@code id} и начальным статусом. */
     public static Booking create(
             String userId,
             String specialistId,

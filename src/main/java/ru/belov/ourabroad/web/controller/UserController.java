@@ -24,6 +24,10 @@ import ru.belov.ourabroad.web.dto.update.UpdateUserRequest;
 import static ru.belov.ourabroad.api.usecases.create.user.CreateUserUseCase.Request;
 import static ru.belov.ourabroad.api.usecases.create.user.CreateUserUseCase.Response;
 
+/**
+ * HTTP-адаптер {@code /api/users}: создание, чтение, обновление и смена контактов пользователя, профиль, блокировка.
+ * Только вызывает use case; нормы доступа и ответов — в openspec/docs/ssot/identity.md и openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
@@ -43,12 +47,14 @@ public class UserController {
     private final BlockUserUseCase blockUserUseCase;
     private final ActivateUserUseCase activateUserUseCase;
 
+    /** Создаёт пользователя через {@link CreateUserUseCase}. */
     @PostMapping
     public ResponseEntity<Response> create(@RequestBody Request request) {
         Response response = createUserUseCase.execute(request);
         return ResponseEntity.ok(response);
     }
 
+    /** Возвращает пользователя по идентификатору. */
     @GetMapping("/userId/{userId}")
     @Description(value = "getByUserId")
     public ResponseEntity<GetUserByIdUsecase.Response> getById(@PathVariable("userId") String userId) {
@@ -57,6 +63,7 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Возвращает пользователя по email. */
     @GetMapping("/email/{email}")
     public ResponseEntity<GetUserByEmailUseCase.Response> getByEmail(
             @PathVariable("email") String email
@@ -65,6 +72,7 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Возвращает пользователя по телефону. */
     @GetMapping("/by-phone")
     public ResponseEntity<GetUserByPhoneUseCase.Response> getByPhone(@RequestParam String phone) {
         log.info("GET /api/users/by-phone");
@@ -72,12 +80,14 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Возвращает профиль текущего пользователя. */
     @GetMapping("/me/profile")
     public ResponseEntity<GetMyProfileUseCase.Response> myProfile() {
         log.info("GET /api/users/me/profile");
         return ResponseEntity.ok(getMyProfileUseCase.execute());
     }
 
+    /** Частично обновляет профиль текущего пользователя. */
     @PatchMapping("/me/profile")
     public ResponseEntity<UpdateMyProfileUseCase.Response> patchProfile(
             @RequestBody UpdateMyProfileUseCase.Request request
@@ -86,6 +96,7 @@ public class UserController {
         return ResponseEntity.ok(updateMyProfileUseCase.execute(request));
     }
 
+    /** Частично обновляет учётные данные текущего пользователя. */
     @PatchMapping("/me")
     public ResponseEntity<Void> patchUser(@RequestBody UpdateUserRequest request) {
         log.info("PATCH /api/users/me");
@@ -93,6 +104,7 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
+    /** Меняет email текущего пользователя. */
     @PutMapping("/me/email")
     public ResponseEntity<ChangeUserEmailUseCase.Response> changeEmail(@RequestBody ChangeEmailBody body) {
         log.info("PUT /api/users/me/email");
@@ -102,6 +114,7 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Меняет пароль текущего пользователя. */
     @PutMapping("/me/password")
     public ResponseEntity<ChangeUserPasswordUseCase.Response> changePassword(@RequestBody ChangePasswordBody body) {
         log.info("PUT /api/users/me/password");
@@ -111,6 +124,7 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Меняет телефон текущего пользователя. */
     @PutMapping("/me/phone")
     public ResponseEntity<ChangeUserPhoneUseCase.Response> changePhone(@RequestBody ChangePhoneBody body) {
         log.info("PUT /api/users/me/phone");
@@ -120,6 +134,7 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /** Блокирует пользователя; доступно роли администратора. */
     @PatchMapping("/{userId}/block")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<BlockUserUseCase.Response> block(@PathVariable("userId") String userId) {
@@ -127,6 +142,7 @@ public class UserController {
         return ResponseEntity.ok(blockUserUseCase.execute(new BlockUserUseCase.Request(userId)));
     }
 
+    /** Снимает блокировку пользователя; доступно роли администратора. */
     @PatchMapping("/{userId}/activate")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ActivateUserUseCase.Response> activate(@PathVariable("userId") String userId) {
@@ -134,12 +150,15 @@ public class UserController {
         return ResponseEntity.ok(activateUserUseCase.execute(new ActivateUserUseCase.Request(userId)));
     }
 
+    /** Тело запроса смены email. */
     public record ChangeEmailBody(String newEmail) {
     }
 
+    /** Тело запроса смены пароля. */
     public record ChangePasswordBody(String oldPassword, String newPassword) {
     }
 
+    /** Тело запроса смены телефона. */
     public record ChangePhoneBody(String newPhone) {
     }
 }

@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-константы для таблицы вопросов. */
 public final class QuestionSql {
 
     private QuestionSql() {}

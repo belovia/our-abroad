@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/** Реализация {@link VoteRepository} на {@code NamedParameterJdbcTemplate}. */
 @Repository
 @RequiredArgsConstructor
 public class VoteRepositoryImpl implements VoteRepository {

@@ -5,6 +5,10 @@ import lombok.Setter;
 
 import java.util.Objects;
 
+/**
+ * Доменная модель репутации пользователя: счёт и уровень.
+ * См. openspec/docs/ssot/reputation.md.
+ */
 @Getter
 @Setter
 public class Reputation {
@@ -17,6 +21,7 @@ public class Reputation {
         this.userId = userId;
     }
 
+    /** Собирает репутацию из заданных значений; {@code userId} обязателен. */
     public static Reputation create(
             String userId,
             int score,
@@ -30,9 +35,7 @@ public class Reputation {
         return rep;
     }
 
-    /**
-     * Увеличивает счёт очков и пересчитывает уровень (1 уровень на каждые 100 очков, макс. 10).
-     */
+    /** Увеличивает счёт на положительную дельту и пересчитывает уровень. Норма: openspec/docs/ssot/reputation.md. */
     public void addPoints(int positiveDelta) {
         if (positiveDelta <= 0) {
             throw new IllegalArgumentException("positiveDelta must be > 0");
@@ -41,6 +44,7 @@ public class Reputation {
         this.level = levelForScore(this.score);
     }
 
+    /** Вычисляет уровень по счёту. Норма: openspec/docs/ssot/reputation.md. */
     public static int levelForScore(int score) {
         if (score < 0) {
             return 1;
@@ -49,9 +53,7 @@ public class Reputation {
         return Math.min(10, Math.max(1, computed));
     }
 
-    /**
-     * Изменяет счёт на произвольную дельту (например отмена upvote). Счёт не уходит ниже нуля.
-     */
+    /** Изменяет счёт на произвольную дельту и пересчитывает уровень. Норма: openspec/docs/ssot/reputation.md. */
     public void applyScoreDelta(int delta) {
         this.score += delta;
         if (this.score < 0) {

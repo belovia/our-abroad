@@ -14,6 +14,7 @@ import java.util.Optional;
 
 import static ru.belov.ourabroad.web.validators.ErrorCode.VERIFICATION_NOT_FOUND;
 
+/** Реализация {@link VerificationService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

@@ -6,6 +6,10 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+/**
+ * Ответ на вопрос в Q&amp;A.
+ * См. openspec/docs/ssot/qa.md
+ */
 @Getter
 @Setter
 public class Answer {
@@ -39,6 +43,7 @@ public class Answer {
         this.createdAt = createdAt;
     }
 
+    /** Собирает ответ; обязательные поля проверяются, время создания подставляется. */
     public static Answer create(
             String id,
             String questionId,

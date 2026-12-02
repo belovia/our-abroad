@@ -8,8 +8,8 @@ import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Ensures MVC uses AntPathMatcher so springdoc Swagger UI resource mappings register successfully
- * (see spring.mvc.pathmatch.matching-strategy in application config).
+ * Переключает MVC на {@link AntPathMatcher}, чтобы springdoc зарегистрировал ресурсы Swagger UI.
+ * См. {@code spring.mvc.pathmatch.matching-strategy} и openspec/docs/ssot/layers.md.
  */
 @Configuration
 @Order(Ordered.LOWEST_PRECEDENCE)

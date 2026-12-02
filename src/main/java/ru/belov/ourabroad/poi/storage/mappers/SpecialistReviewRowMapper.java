@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
+/** Маппер строки БД в {@link ru.belov.ourabroad.core.domain.SpecialistReview}. */
 @Component
 public class SpecialistReviewRowMapper implements RowMapper<SpecialistReview> {
 

@@ -14,6 +14,7 @@ import ru.belov.ourabroad.web.dto.update.UpdateUserRequest;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 import ru.belov.ourabroad.web.validators.UserValidator;
 
+/** Реализация {@link UserUpdateUsecase}. */
 @Service
 @Slf4j
 @Transactional

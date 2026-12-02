@@ -14,6 +14,10 @@ import ru.belov.ourabroad.web.dto.CreateBookingRequest;
 
 import java.util.List;
 
+/**
+ * REST-контроллер записей: {@code /api/bookings}; делегирует use case и собирает {@link BookingResponse}.
+ * См. openspec/docs/ssot/bookings.md и openspec/docs/ssot/http-and-errors.md.
+ */
 @RestController
 @RequestMapping("/api/bookings")
 @RequiredArgsConstructor
@@ -26,6 +30,7 @@ public class BookingController {
     private final GetUserBookingsUseCase getUserBookingsUseCase;
     private final GetSpecialistBookingsUseCase getSpecialistBookingsUseCase;
 
+    /** Создаёт запись для текущего клиента. */
     @PostMapping
     public ResponseEntity<BookingResponse> create(@RequestBody CreateBookingRequest body) {
         log.info("POST /api/bookings");
@@ -38,6 +43,7 @@ public class BookingController {
         return ResponseEntity.ok(toBookingResponse(response));
     }
 
+    /** Записи текущего клиента. */
     @GetMapping("/my")
     public ResponseEntity<BookingsListResponse> myBookings() {
         log.info("GET /api/bookings/my");
@@ -49,6 +55,7 @@ public class BookingController {
         ));
     }
 
+    /** Входящие записи профиля специалиста текущего пользователя. */
     @GetMapping("/incoming")
     public ResponseEntity<BookingsListResponse> incoming() {
         log.info("GET /api/bookings/incoming");
@@ -62,6 +69,7 @@ public class BookingController {
         ));
     }
 
+    /** Отменяет запись. */
     @PatchMapping("/{id}/cancel")
     public ResponseEntity<CancelBookingUseCase.Response> cancel(
             @PathVariable("id") String bookingId
@@ -71,6 +79,7 @@ public class BookingController {
         return ResponseEntity.ok(response);
     }
 
+    /** Подтверждает запись как специалист. */
     @PatchMapping("/{id}/confirm")
     public ResponseEntity<ConfirmBookingUseCase.Response> confirm(
             @PathVariable("id") String bookingId
@@ -124,6 +133,7 @@ public class BookingController {
         );
     }
 
+    /** Ответ со списком записей. */
     public record BookingsListResponse(
             boolean success,
             String message,

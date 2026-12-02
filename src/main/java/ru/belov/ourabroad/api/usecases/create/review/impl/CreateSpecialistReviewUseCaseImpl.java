@@ -20,6 +20,7 @@ import ru.belov.ourabroad.web.validators.ErrorCode;
 
 import java.time.LocalDateTime;
 
+/** Реализация {@link CreateSpecialistReviewUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

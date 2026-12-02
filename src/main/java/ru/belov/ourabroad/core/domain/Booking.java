@@ -7,6 +7,10 @@ import ru.belov.ourabroad.core.enums.BookingStatus;
 
 import java.time.LocalDateTime;
 
+/**
+ * Запись клиента к специалисту на услугу.
+ * См. openspec/docs/ssot/bookings.md.
+ */
 @Getter
 @Setter
 @Builder

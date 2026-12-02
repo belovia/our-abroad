@@ -17,6 +17,7 @@ import ru.belov.ourabroad.web.validators.ErrorCode;
 
 import java.util.UUID;
 
+/** Реализация {@link CreateVerificationUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -11,6 +11,9 @@ import ru.belov.ourabroad.poi.storage.sql.CommentLikeSql;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Реализация {@link CommentLikeRepository} на JDBC.
+ */
 @Repository
 @RequiredArgsConstructor
 public class CommentLikeRepositoryImpl implements CommentLikeRepository {

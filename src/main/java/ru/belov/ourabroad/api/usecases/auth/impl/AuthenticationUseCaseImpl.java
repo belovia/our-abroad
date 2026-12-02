@@ -20,6 +20,11 @@ import ru.belov.ourabroad.web.validators.UserValidator;
 
 import java.util.UUID;
 
+/**
+ * Реализация {@link AuthenticationUseCase}.
+ * Register: валидация → уникальность email/phone → сохранение User → пустой Profile → токены.
+ * Login: {@link AuthService} → JWT + refresh.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -14,6 +14,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Date;
 
+/**
+ * Выпуск и разбор access-токенов JWT.
+ * См. openspec/docs/ssot/identity.md.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtService {
@@ -24,6 +28,7 @@ public class JwtService {
 
     private final JwtProperties properties;
 
+    /** Создаёт подписанный access-токен для пользователя. */
     public String createAccessToken(User user) {
         Instant now = Instant.now();
         Instant exp = now.plusSeconds(properties.getAccessTokenMinutes() * 60);
@@ -38,6 +43,7 @@ public class JwtService {
                 .compact();
     }
 
+    /** Проверяет подпись и срок токена и возвращает claims. */
     public Claims parseClaims(String token) throws ExpiredJwtException, JwtException {
         return Jwts.parser()
                 .verifyWith(signingKey())
@@ -46,6 +52,7 @@ public class JwtService {
                 .getPayload();
     }
 
+    /** Строит принципал из claims токена. */
     public JwtUserPrincipal toPrincipal(Claims claims) {
         String userId = claims.get(CLAIM_USER_ID, String.class);
         if (userId == null) {
@@ -59,6 +66,7 @@ public class JwtService {
         return new JwtUserPrincipal(userId, email != null ? email : "", roles);
     }
 
+    /** Срок жизни access-токена в секундах. */
     public long accessTokenTtlSeconds() {
         return properties.getAccessTokenMinutes() * 60;
     }

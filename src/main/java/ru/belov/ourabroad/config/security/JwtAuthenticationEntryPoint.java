@@ -9,6 +9,10 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Точка входа для неаутентифицированных запросов к защищённым маршрутам.
+ * Формат ответа — в openspec/docs/ssot/http-and-errors.md; сессия — в openspec/docs/ssot/identity.md.
+ */
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 

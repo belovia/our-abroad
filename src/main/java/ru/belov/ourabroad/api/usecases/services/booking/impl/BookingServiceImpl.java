@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+/** Реализация {@link BookingService}. */
 @Component
 @RequiredArgsConstructor
 @Slf4j

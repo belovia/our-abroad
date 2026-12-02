@@ -1,5 +1,6 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/** SQL-константы для таблицы refresh-токенов. */
 public final class RefreshTokenSql {
 
     private RefreshTokenSql() {

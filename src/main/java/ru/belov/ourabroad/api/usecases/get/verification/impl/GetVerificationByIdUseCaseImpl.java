@@ -9,6 +9,7 @@ import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.core.domain.Verification;
 import ru.belov.ourabroad.web.validators.FieldValidator;
 
+/** Реализация {@link GetVerificationByIdUseCase}. */
 @Service
 @RequiredArgsConstructor
 @Slf4j

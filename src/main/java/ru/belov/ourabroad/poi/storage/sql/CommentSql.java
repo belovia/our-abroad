@@ -1,5 +1,8 @@
 package ru.belov.ourabroad.poi.storage.sql;
 
+/**
+ * SQL-константы таблицы {@code comments}.
+ */
 public final class CommentSql {
 
     private CommentSql() {}

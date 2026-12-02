@@ -7,6 +7,7 @@ import ru.belov.ourabroad.core.domain.SpecialistProfileFactory;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+/** Маппер строки БД в {@link ru.belov.ourabroad.core.domain.SpecialistProfile}. */
 @Component
 public class SpecialistProfileRowMapper implements RowMapper<SpecialistProfile> {
 
