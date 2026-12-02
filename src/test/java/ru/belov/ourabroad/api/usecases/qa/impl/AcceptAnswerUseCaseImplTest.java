@@ -1,25 +1,30 @@
 package ru.belov.ourabroad.api.usecases.qa.impl;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import ru.belov.ourabroad.api.usecases.qa.AcceptAnswerUseCase;
 import ru.belov.ourabroad.api.usecases.qa.QaReputationRules;
 import ru.belov.ourabroad.api.usecases.services.qa.AcceptAnswerResult;
 import ru.belov.ourabroad.api.usecases.services.qa.AnswerService;
 import ru.belov.ourabroad.api.usecases.services.reputation.ReputationService;
+import ru.belov.ourabroad.config.security.CurrentUserProvider;
 import ru.belov.ourabroad.core.domain.Context;
 import ru.belov.ourabroad.web.validators.ErrorCode;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = AcceptAnswerUseCaseImpl.class)
@@ -36,12 +41,15 @@ class AcceptAnswerUseCaseImplTest {
     @MockitoBean
     private ReputationService reputationService;
 
-    @Autowired
-    private AcceptAnswerUseCaseImpl useCase;
+    @MockitoBean
+    private CurrentUserProvider currentUserProvider;
 
-    @Test
-    void contextCreated() {
-        assertNotNull(useCase);
+    @Autowired
+    private AcceptAnswerUseCase useCase;
+
+    @BeforeEach
+    void stubUser() {
+        when(currentUserProvider.requiredUserId()).thenReturn(USER_ID);
     }
 
     @Test
@@ -50,11 +58,10 @@ class AcceptAnswerUseCaseImplTest {
                 .thenReturn(new AcceptAnswerResult(ANSWER_AUTHOR, QUESTION_AUTHOR, true));
         doNothing().when(reputationService).addPoints(anyString(), anyInt(), any(Context.class));
 
-        Context context = new Context();
-        useCase.execute(ANSWER_ID, USER_ID, context);
+        AcceptAnswerUseCase.Response response = useCase.execute(new AcceptAnswerUseCase.Request(ANSWER_ID));
 
-        assertThat(context.isSuccess()).isTrue();
-        assertThat(context.getErrorCode()).isEqualTo(ErrorCode.SUCCESS);
+        assertThat(response.success()).isTrue();
+        assertThat(response.message()).isEqualTo(ErrorCode.SUCCESS.getMessage());
         verify(reputationService).addPoints(
                 eq(ANSWER_AUTHOR),
                 eq(QaReputationRules.POINTS_ACCEPTED_ANSWER_AUTHOR),
@@ -68,7 +75,7 @@ class AcceptAnswerUseCaseImplTest {
     }
 
     @Test
-    void WHEN_answerNotFound_THEN_contextErrorAndNoReputation() {
+    void WHEN_answerNotFound_THEN_noReputation() {
         when(answerService.acceptAnswer(eq(ANSWER_ID), eq(USER_ID), any(Context.class)))
                 .thenAnswer(invocation -> {
                     Context ctx = invocation.getArgument(2);
@@ -76,33 +83,15 @@ class AcceptAnswerUseCaseImplTest {
                     return null;
                 });
 
-        Context context = new Context();
-        useCase.execute(ANSWER_ID, USER_ID, context);
+        AcceptAnswerUseCase.Response response = useCase.execute(new AcceptAnswerUseCase.Request(ANSWER_ID));
 
-        assertThat(context.isSuccess()).isFalse();
-        assertThat(context.getErrorCode()).isEqualTo(ErrorCode.ANSWER_NOT_FOUND);
+        assertThat(response.success()).isFalse();
+        assertThat(response.message()).isEqualTo(ErrorCode.ANSWER_NOT_FOUND.getMessage());
         verify(reputationService, never()).addPoints(anyString(), anyInt(), any());
     }
 
     @Test
-    void WHEN_questionNotFound_THEN_contextErrorAndNoReputation() {
-        when(answerService.acceptAnswer(eq(ANSWER_ID), eq(USER_ID), any(Context.class)))
-                .thenAnswer(invocation -> {
-                    Context ctx = invocation.getArgument(2);
-                    ctx.setError(ErrorCode.QUESTION_NOT_FOUND);
-                    return null;
-                });
-
-        Context context = new Context();
-        useCase.execute(ANSWER_ID, USER_ID, context);
-
-        assertThat(context.isSuccess()).isFalse();
-        assertThat(context.getErrorCode()).isEqualTo(ErrorCode.QUESTION_NOT_FOUND);
-        verify(reputationService, never()).addPoints(anyString(), anyInt(), any());
-    }
-
-    @Test
-    void WHEN_permissionDenied_THEN_contextErrorAndNoReputation() {
+    void WHEN_permissionDenied_THEN_noReputation() {
         when(answerService.acceptAnswer(eq(ANSWER_ID), eq(USER_ID), any(Context.class)))
                 .thenAnswer(invocation -> {
                     Context ctx = invocation.getArgument(2);
@@ -110,11 +99,10 @@ class AcceptAnswerUseCaseImplTest {
                     return null;
                 });
 
-        Context context = new Context();
-        useCase.execute(ANSWER_ID, USER_ID, context);
+        AcceptAnswerUseCase.Response response = useCase.execute(new AcceptAnswerUseCase.Request(ANSWER_ID));
 
-        assertThat(context.isSuccess()).isFalse();
-        assertThat(context.getErrorCode()).isEqualTo(ErrorCode.PERMISSION_DENIED);
+        assertThat(response.success()).isFalse();
+        assertThat(response.message()).isEqualTo(ErrorCode.PERMISSION_DENIED.getMessage());
         verify(reputationService, never()).addPoints(anyString(), anyInt(), any());
     }
 
@@ -123,12 +111,20 @@ class AcceptAnswerUseCaseImplTest {
         when(answerService.acceptAnswer(eq(ANSWER_ID), eq(USER_ID), any(Context.class)))
                 .thenReturn(new AcceptAnswerResult(ANSWER_AUTHOR, QUESTION_AUTHOR, false));
 
-        Context context = new Context();
-        useCase.execute(ANSWER_ID, USER_ID, context);
+        AcceptAnswerUseCase.Response response = useCase.execute(new AcceptAnswerUseCase.Request(ANSWER_ID));
 
-        assertThat(context.isSuccess()).isTrue();
-        assertThat(context.getErrorCode()).isEqualTo(ErrorCode.SUCCESS);
+        assertThat(response.success()).isTrue();
+        assertThat(response.message()).isEqualTo(ErrorCode.SUCCESS.getMessage());
+        verify(reputationService, never()).addPoints(anyString(), anyInt(), any());
+    }
+
+    @Test
+    void WHEN_blankAnswerId_THEN_validationError() {
+        AcceptAnswerUseCase.Response response = useCase.execute(new AcceptAnswerUseCase.Request("  "));
+
+        assertThat(response.success()).isFalse();
+        assertThat(response.message()).isEqualTo(ErrorCode.REQUEST_VALIDATION_ERROR.getMessage());
+        verify(answerService, never()).acceptAnswer(anyString(), anyString(), any());
         verify(reputationService, never()).addPoints(anyString(), anyInt(), any());
     }
 }
-

@@ -4,12 +4,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ru.belov.ourabroad.api.usecases.qa.AcceptAnswerUseCase;
 import ru.belov.ourabroad.api.usecases.qa.AnswerQuestionUseCase;
 import ru.belov.ourabroad.api.usecases.qa.CreateQuestionUseCase;
 import ru.belov.ourabroad.api.usecases.qa.GetAnswersByQuestionUseCase;
@@ -32,6 +34,7 @@ public class QaController {
 
     private final CreateQuestionUseCase createQuestionUseCase;
     private final AnswerQuestionUseCase answerQuestionUseCase;
+    private final AcceptAnswerUseCase acceptAnswerUseCase;
     private final VoteUseCase voteUseCase;
     private final GetQuestionsUseCase getQuestionsUseCase;
     private final GetQuestionByIdUseCase getQuestionByIdUseCase;
@@ -86,6 +89,15 @@ public class QaController {
         log.info("[questionId: {}][userId: {}] POST answer", questionId, body.specialistProfileId());
         var request = new AnswerQuestionUseCase.Request(questionId, body.content(), body.specialistProfileId());
         return ResponseEntity.ok(answerQuestionUseCase.execute(request));
+    }
+
+    /** Принимает ответ на вопрос текущим пользователем. */
+    @PatchMapping("/answers/{answerId}/accept")
+    public ResponseEntity<AcceptAnswerUseCase.Response> acceptAnswer(
+            @PathVariable("answerId") String answerId
+    ) {
+        log.info("[answerId: {}] PATCH accept", answerId);
+        return ResponseEntity.ok(acceptAnswerUseCase.execute(new AcceptAnswerUseCase.Request(answerId)));
     }
 
     /** Принимает голос за вопрос или ответ. */

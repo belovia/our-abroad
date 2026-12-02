@@ -2,7 +2,7 @@
 id: gaps
 title: Пробелы нормы
 status: as-is
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 ---
 
 # Пробелы
@@ -11,7 +11,6 @@ last_updated: 2026-11-18
 
 | id | Тема | Что видно в коде | Чего нет | Статус |
 |---|---|---|---|---|
-| GAP-007 | [qa](qa.md) | `AcceptAnswerUseCaseImpl` — Spring-бин, начисляет 50 и 2 очка | HTTP-маршрута. Принятие ответа снаружи не вызывается | open |
 | GAP-008 | [comments](comments.md) | `CommentEntityType.ARTICLE` и `DISCUSSION` | Контроллера статей или обсуждений | open |
 | GAP-009 | [identity](identity.md) | `UserStatus.DELETED`; логин с ним отвечает «Неверный email или пароль»; `activate` переводит его в `ACTIVE` | Сценария, который выставляет `DELETED` (ни метода домена, ни HTTP-маршрута) | open |
 
@@ -26,3 +25,4 @@ last_updated: 2026-11-18
 | 2026-11-04 | GAP-004 закрыт: админские `PATCH /api/users/{userId}/block` и `/activate`, логин `BLOCKED` даёт `USER_BLOCKED`; норма в [identity.md](identity.md). Открыт GAP-009 по статусу `DELETED`. |
 | 2026-11-06 | GAP-005 закрыт: отзыв после подтверждённого визита пересчитывает `rating` и `reviewsCount`; норма в [specialists.md](specialists.md). |
 | 2026-11-18 | GAP-006 закрыт: `DELETE /api/specialist-profiles/{profileId}` удаляет профиль владельца; норма в [specialists.md](specialists.md). |
+| 2026-12-02 | GAP-007 закрыт: `PATCH /api/answers/{answerId}/accept` принимает ответ автором вопроса; норма в [qa.md](qa.md). |
